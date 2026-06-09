@@ -11,7 +11,7 @@ class UserSeeder extends Seeder
 
     public function run(): void
     {
-        User::query()->updateOrCreate(
+        $admin = User::query()->updateOrCreate(
             ['email' => 'test@test.com'],
             [
                 'first_name' => 'test',
@@ -21,8 +21,9 @@ class UserSeeder extends Seeder
                 'password' => Hash::make('password'),
             ]
         );
+        $admin->syncRoles('admin');
 
-        User::query()->updateOrCreate(
+        $user = User::query()->updateOrCreate(
             ['phone' => '+10000000002'],
             [
                 'first_name' => 'test1',
@@ -31,9 +32,10 @@ class UserSeeder extends Seeder
                 'password' => Hash::make('password'),
             ]
         );
+        $user->syncRoles('user');
 
-        User::factory()->count(5)->emailOnly()->create();
-        User::factory()->count(3)->phoneOnly()->create();
-        User::factory()->count(2)->create();
+        User::factory()->count(5)->emailOnly()->create()->each->assignRole('user');
+        User::factory()->count(3)->phoneOnly()->create()->each->assignRole('user');
+        User::factory()->count(2)->create()->each->assignRole('user');
     }
 }

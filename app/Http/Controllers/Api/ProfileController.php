@@ -22,7 +22,9 @@ class ProfileController extends BaseApiController
 
     public function show(Request $request): JsonResponse
     {
-        return $this->sendResponse(new UserResource($request->user()), 'Profile retrieved successfully.');
+        $user = $request->user()->load('roles');
+
+        return $this->sendResponse(new UserResource($user), 'Profile retrieved successfully.');
     }
 
     public function update(UpdateProfileRequest $request): JsonResponse

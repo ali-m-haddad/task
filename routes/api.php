@@ -15,7 +15,7 @@ Route::middleware('auth:api')->group(function () {
 
     Route::prefix("users")->group(function () {
         Route::post('/logout', [AuthController::class, 'logout']);
-        Route::get('/{user}/products', [UserProductController::class, 'index']);
+        Route::get('/{user}/products', [UserProductController::class, 'index'])->middleware('permission:users.products.view');
     });
 
     Route::prefix("profile")->group(function () {
@@ -25,15 +25,16 @@ Route::middleware('auth:api')->group(function () {
     });
 
     Route::prefix("user-products")->group(function () {
-        Route::post('/assign', [UserProductController::class, 'assign']);
+        Route::post('/assign', [UserProductController::class, 'assign'])->middleware('permission:products.assign');
         Route::get('/mine', [UserProductController::class, 'mine']);
     });
 
     Route::prefix("products")->group(function () {
-        Route::get('/', [ProductController::class, 'index']);
-        Route::post('/', [ProductController::class, 'store']);
+        Route::get('/', [ProductController::class, 'index'])->middleware('permission:products.list');
+        Route::post('/', [ProductController::class, 'store'])->middleware('permission:products.create');
+        Route::put('/{product}', [ProductController::class, 'update'])->middleware('permission:products.update');
+        Route::delete('/{product}', [ProductController::class, 'destroy'])->middleware('permission:products.delete');
+
         Route::get('/{product}', [ProductController::class, 'show']);
-        Route::put('/{product}', [ProductController::class, 'update']);
-        Route::delete('/{product}', [ProductController::class, 'destroy']);
     });
 });

@@ -12,6 +12,7 @@ class UserResource extends BaseResource
             'full_name'  => $this->full_name,
             'email'      => $this->email,
             'phone'      => $this->phone,
+            'roles'      => $this->whenLoaded('roles', fn () => $this->getRoleNames()),
         ]);
     }
 }

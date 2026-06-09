@@ -18,7 +18,11 @@ class AuthController extends BaseApiController
     {
         $user = $this->users->create($request->validated());
 
+        $user->assignRole('user');
+
         $token = $user->createToken('api')->accessToken;
+
+        $user->load('roles');
 
         return $this->sendResponse([
             'user'         => new UserResource($user),
@@ -36,6 +40,8 @@ class AuthController extends BaseApiController
         }
 
         $token = $user->createToken('api')->accessToken;
+
+        $user->load('roles');
 
         return $this->sendResponse([
             'user'         => new UserResource($user),
